@@ -1,0 +1,9 @@
+﻿.env
+.env.*
+!.env.example
+config.php
+uploads/
+vendor/
+*.log
+
+ai_config.php

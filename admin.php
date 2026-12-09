@@ -1,0 +1,12 @@
+<?php
+require __DIR__ . '/bootstrap.php';
+require_admin();
+?><!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin · SpaceGenie</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css"></head>
+<body><aside class="sidebar"><a class="brand" href="admin.php"><b>✳</b> spacegenie<span>.</span></a><small>ADMINISTRATION</small><nav><a class="active" href="#overview">Overview</a><a href="#users">Users</a><a href="#projects">Projects</a></nav><div class="profile"><b><?=h(user()['name'])?></b><small>Administrator</small><a href="index.php">Open workspace ↗</a><form method="post" action="logout.php"><input type="hidden" name="csrf" value="<?=h(csrf_token())?>"><button type="submit">Sign out</button></form></div></aside>
+<main><header><div><small>SPACEGENIE / ADMIN</small><h1>Overview</h1></div><span><?=h(date('M j, Y'))?></span></header><section class="stats" id="stats"></section>
+<section class="panel"><div class="panel-head"><div><small>NEW TO SPACEGENIE</small><h2>Recent registrations</h2></div></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Registered</th></tr></thead><tbody id="recentUsers"></tbody></table></div></section>
+<section class="panel"><div class="panel-head"><div><small>RECENT ACTIVITY</small><h2>Recent projects</h2></div><a href="#projects">View all</a></div><div class="tablewrap"><table><thead><tr><th>Project</th><th>Owner</th><th>Room</th><th>Style</th><th>Budget</th><th>Created</th></tr></thead><tbody id="recentProjects"></tbody></table></div></section>
+<section class="panel" id="users"><div class="panel-head"><div><small>ACCOUNT MANAGEMENT</small><h2>Users</h2></div><input id="search" placeholder="Search name or email"></div><div class="tablewrap"><table><thead><tr><th>User</th><th>Joined</th><th>Projects</th><th>Role</th><th>Manage</th></tr></thead><tbody id="userRows"></tbody></table></div></section>
+<section class="panel" id="projects"><div class="panel-head"><div><small>WORKSPACE ACTIVITY</small><h2>All projects</h2></div></div><div class="tablewrap"><table><thead><tr><th>Project</th><th>Owner</th><th>Room</th><th>Style</th><th>Budget</th><th>Status</th><th>Manage</th></tr></thead><tbody id="projectRows"></tbody></table></div></section><div id="notice" role="status"></div></main>
+<script>window.ADMIN_CSRF=<?=json_encode(csrf_token())?>;window.ADMIN_USER_ID=<?=json_encode((int)user()['id'])?>;</script><script src="admin.js"></script></body></html>

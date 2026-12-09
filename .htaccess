@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(config\.php|config\.example\.php|ai_config\.php|ai_config\.example\.php|bootstrap\.php|database\.sql|README\.md|workspace\.html)$">
+  Require all denied
+</FilesMatch>
